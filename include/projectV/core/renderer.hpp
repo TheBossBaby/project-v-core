@@ -87,8 +87,12 @@ namespace projectv::core
          *
          * @param items Renderables to draw.
          */
-        virtual void draw(const std::vector<Renderable>& items) = 0;
+        virtual void drawOpaqueRenderables(const std::vector<Renderable>& items) = 0;
 
+        virtual void drawSkybox(const CubeMapRenderData& cubeMap) = 0;
+
+        virtual void draw(const core::RenderFramePacket& renderFramePacket) = 0;
+        
         /**
          * @brief Uploads a CPU-side mesh to GPU memory.
          *
